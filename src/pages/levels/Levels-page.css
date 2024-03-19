@@ -1,0 +1,39 @@
+.levels-container {
+    direction: rtl;
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+  }
+  
+  .levels-inner-container {
+    margin: auto;
+    width: 100%;
+    margin-top: 2vh;
+    transform-style: preserve-3d; /* Preserve 3D transformations */
+    animation: rotateAndScale 1s ease-out; /* Apply the custom animation */
+  }
+  
+  .level-box {
+    width: 300px;
+    height: 29vh;
+    background-image:url('../../assets/space.jpg');
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    border: 3px solid gold; 
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); 
+    cursor: pointer;
+    margin-right: calc((100% - 300px) / 2);
+    position: relative;
+  }
+  @keyframes rotateAndScale {
+    0% {
+      transform: rotateY(0deg) scale(0.1); /* Initial state: rotated 0 degrees, scaled down */
+    }
+    100% {
+      transform: rotateY(360deg) scale(1); /* Rotate 360 degrees and restore the original scale */
+    }
+  }

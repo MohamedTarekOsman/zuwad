@@ -1,0 +1,266 @@
+.content-container{
+    direction: rtl;
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.page1-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+    flex-direction: column;
+    opacity: 0;
+	  transform: scale(0.5);
+	  animation: fadeInFromCenter 1s ease-out forwards;
+  }
+  .page3-container{
+    opacity: 0;
+	  transform: scale(0.5);
+	  animation: fadeInFromCenter 1s ease-out forwards;
+  }
+  .centered-content {
+    display: flex;
+    flex-direction: column;
+    /* background-image: url('../../assets/photoshop/content_page/soura_frame.png'); */
+    width: 70%;
+    height: 100%;
+    position: relative;
+    top: 100%; /* Initially position it below its final position */
+    left: 0;
+    animation: slideFromBottom 1s ease forwards; /* Apply the animation */
+  }
+  .content_bg{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .centered-image {
+    position: absolute;
+    width: 60%;
+    height: 45%; 
+    top: 17%;
+    left: 20%;
+  }
+  
+  .audio-element {
+    position: absolute;
+    top:78%;
+    left: 23.5%;
+    width: 52.5%;
+    height: 8%;
+  }
+  .kid_name_content{
+    position:absolute;
+    color:white;
+    top:25px;
+    left:7vw;
+    font-weight:bold;
+    font-size: 100%;
+  }
+  .settingsmenu{
+    padding: 0;
+    margin: 0;
+    position:absolute;
+    left:55%;
+    transform: translate(-50%,-50%);
+    width: 50%;
+    height: 70%;
+    top: 100%; /* Initially position it below its final position */
+    animation: slideFromBottom1 1s ease forwards; /* Apply the animation */
+  }
+  /* game section */
+
+  
+  .game-inner-container {
+    display: flex;
+    margin-top: 10vh;
+    background-color:rgba(91, 163, 127, 0.5);
+    transform-style: preserve-3d; /* Preserve 3D transformations */
+    animation: rotateAndScale 1s ease-out; /* Apply the custom animation */
+    min-height: 30vh;
+    margin-bottom: 2vh;
+    border-radius: 10px;
+    align-items: center;
+  }
+  
+  .game-box {
+    width: 100px;
+    height: 10vh;
+    background-color: #8A092F;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    border: 3px solid white; 
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); 
+    cursor: pointer;
+    font-size: 180%;
+    font-weight: bold;
+    margin-right: 10%;
+  }
+  .row-game-container{
+    padding:2%;
+    width: 100%;
+  }
+  .game-box.selected {
+    background-color: orange;
+  }
+  
+  .game-box.matched {
+    background-color: green;
+    cursor: not-allowed;
+  }
+
+  .revice-h1{
+    width: 40%;
+    font-size:3rem;
+  }
+  .listen-h1{
+    font-size:3rem
+  }
+  .record-h1{
+    font-size:3rem;
+    width:30%
+  }
+  .record-button{
+    width:250px;
+    height:250px;
+  }
+.download-record-button{
+  width:24%;
+  margin-right:38%;
+}
+.rec-section{
+  transform: scale(0.5);
+  animation: fadeInFromCenter 1s ease-out forwards;
+}
+.audio-status{
+  width:30%
+}
+  @keyframes fadeInFromCenter {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+    }
+    
+@keyframes slideFromBottom {
+  from {
+    top: 100%; /* Start from below */
+    opacity: 0; /* Initially invisible */
+}
+to {
+    top: 1vh; /* Move to the final position */
+    opacity: 1; /* Fade in */
+}
+}
+@keyframes slideFromBottom1 {
+  from {
+    top: 100%; /* Start from below */
+    opacity: 0; /* Initially invisible */
+}
+to {
+    top:50%; /* Move to the final position */
+    opacity: 1; /* Fade in */
+}
+}
+
+  @media (max-width:1020px){
+    .revice-h1{
+      width:60%
+    }
+    .record-button{
+      width:220px;
+      height:220px;
+    }
+    .download-record-button{
+      width:30%;
+      margin-right:35%;
+    }
+    .audio-status{
+      width:50%
+    }
+  }
+  @media (max-width:810px){
+    .record-h1{
+      width:50%
+    }
+    .record-button{
+      width:200px;
+      height:200px;
+    }
+    .download-record-button{
+      width:40%;
+      margin-right:30%;
+    }
+  }
+  @media (max-width:690px){
+    .revice-h1{
+      width:80%
+    }
+  }
+  @media (max-width:590px){
+    .download-record-button{
+      width:60%;
+      margin-right:20%;
+    }
+    .audio-status{
+      width:70%
+    }
+  }
+  @media (max-width:520px){
+    .revice-h1{
+      width:100%
+    }
+    .record-h1{
+      width:80%
+    }
+  }
+  @media (max-width:420px){
+    .revice-h1{
+      width:100%;
+      font-size: 2rem;
+    }
+    
+    .download-record-button{
+      width:80%;
+      margin-right:10%;
+    }
+    .audio-status{
+      width:90%
+    }
+  }
+  @media (max-width:320px){
+    .download-record-button{
+      width:100%;
+      margin-right:0;
+    }
+    .record-h1{
+      width:100%;
+      font-size: 2.5rem;
+    }
+    .audio-status{
+      width:100%
+    }
+  }
+  @media (max-width:300px){
+    .revice-h1{
+      width:100%;
+      font-size: 1.5rem;
+    }
+    .listen-h1{
+      font-size: 1.5rem;
+    }
+  }

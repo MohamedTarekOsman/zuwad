@@ -1,24 +1,29 @@
-import logo from './logo.svg';
+import { Route, Routes } from 'react-router-dom';
 import './App.css';
+import LoginPage from './pages/login/Login-page';
+import HomePage from './pages/home/Home-page';
+// import LevelsPage from './pages/levels/Levels-page';
+import ContentPage from './pages/content/Content-page';
+import SouraPage from './pages/content_soura/Soura-Page';
+import { useState } from 'react';
 
 function App() {
+  const [sound, setSound] = useState(true);
+
+  const toggleSound = () => {
+    setSound(!sound);
+  };
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+    <Routes>
+      <Route path='/login' element={<LoginPage/>}/>
+      <Route path='/' element={<HomePage sound={sound} toggleSound={toggleSound}/>}/>
+      {/* <Route path='/levels/:id' element={<LevelsPage/>}/> */}
+      <Route path='/levels/:id' element={<SouraPage/>}/>
+      <Route path='/levels/:id/:ids' element={<ContentPage sound={sound} toggleSound={toggleSound}/>}/>
+    </Routes>
+    </>
+    
   );
 }
 

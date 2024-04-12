@@ -31,7 +31,7 @@ const LoginPage = () => {
 			<div className='QattarHeavy' style={{width:'27%',height:'77vh',marginLeft:'60%',marginTop:'20vh',borderRadius:'10px',boxShadow:'0 0 5px black'}}>
 			<div style={{height:'50%',width:'100%',backgroundColor:'#8A092F',display:'flex',flexDirection:'column',borderRadius:'10px 10px 0 0'}}>
 				<h2 style={{textAlign:'center',color:'white',fontWeight:'bold',marginTop:'5vh'}}>Welcome</h2>
-				<img src={img1} alt='zuwad'style={{width:'200px',marginLeft:'23%',marginTop:'-5vh',height:'200px'}}/>
+				<img src={img1} alt='zuwad'style={{width:'200px',margin:'auto',marginTop:'-30px',height:'200px'}}/>
 			</div>
 			<div style={{height:'50%',width:'100%',backgroundColor:'#FFFFFF',borderRadius:'0  0  10px 10px'}}>
 			<div style={{ position: 'relative', width: '100%' }}>

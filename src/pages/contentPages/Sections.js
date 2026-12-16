@@ -199,7 +199,8 @@ export const LessonSection = ({ level, stage }) => (
 export const RecordSection = ({ level, stage, onComplete }) => {
   const { status, startRecording, stopRecording, mediaBlobUrl, error } = useReactMediaRecorder({ audio: true });
   const [isRecording, setIsRecording] = useState(false);
-  const micBlocked = !isRecording && !mediaBlobUrl && (status === 'denied' || status === 'failed' || Boolean(error));
+  const [micError, setMicError] = useState(false);
+  const micBlocked = !isRecording && !mediaBlobUrl && (micError || status === 'denied' || status === 'failed' || Boolean(error));
   const statusText = isRecording
     ? 'جاري التسجيل....'
     : mediaBlobUrl
@@ -208,10 +209,27 @@ export const RecordSection = ({ level, stage, onComplete }) => {
         ? 'تعذر الوصول إلى الميكروفون، تأكد من السماح به في المتصفح'
         : 'اضغط الميكروفون لتسجيل الآية';
 
-  const toggle = () => {
-    if (isRecording) stopRecording();
-    else startRecording();
-    setIsRecording(!isRecording);
+  const toggle = async () => {
+    if (isRecording) {
+      stopRecording();
+      setIsRecording(false);
+      return;
+    }
+    /* Check the microphone before claiming to record, so a blocked mic shows a
+       real message instead of a recording that captures nothing. */
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('no media devices');
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((track) => track.stop());
+    } catch (err) {
+      setMicError(true);
+      return;
+    }
+    setMicError(false);
+    startRecording();
+    setIsRecording(true);
   };
 
   return (

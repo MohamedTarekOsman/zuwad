@@ -14,3 +14,479 @@
 body{
     background: linear-gradient(#f8c471, #f8c471);
 }
+
+/* ---------------------------------------------------------------------------
+   Responsive repairs for zuwad.
+
+   The app was laid out for a 1920x1080 desktop canvas: slide artwork was
+   stretched to 100vw x 100vh, every hotspot row was offset in vw/vh, pages
+   were locked to the viewport height (overflow:hidden, height:100vh), and the
+   level tiles shrank with a chain of breakpoint overrides until they were
+   ~40px. On a phone that clipped the artwork, buried the level tiles under the
+   frame and left the page unable to scroll, with the game's "next" button
+   parked at 90vh (off screen).
+
+   This sheet:
+     1. lets every page scroll again;
+     2. on phones, shows the artwork at its own aspect ratio and lays the level
+        tiles out as a real grid under it (nothing clipped, nothing stacked);
+     3. gives the four game sections a fixed bottom bar so "next"/"previous"
+        are always reachable;
+     4. raises every tap target to at least 44px.
+   --------------------------------------------------------------------------- */
+
+/* 1. Scrolling ------------------------------------------------------------ */
+html,
+body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-text-size-adjust: 100%;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 2. The speech bubble sat on the level banner --------------------------- */
+img[src*="text_sections"] {
+  top: 19% !important;
+  left: 47% !important;
+  width: 33% !important;
+}
+
+/* 3. Phones and small tablets -------------------------------------------- */
+@media (max-width: 820px) {
+  /* 3a. Shared top bar ---------------------------------------------------- */
+  nav.QattarHeavy {
+    position: sticky !important;
+    top: 0;
+    z-index: 40;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 54px;
+    margin: 0 !important;
+    padding: 4px 10px !important;
+    border-radius: 0 0 18px 18px !important;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: nowrap;
+  }
+
+  .avatar_container {
+    position: relative !important;
+    left: 0 !important;
+    width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 auto;
+  }
+  .star_image { width: 28px !important; }
+  .star_image_number { font-size: 12px !important; }
+  .avatar_image {
+    position: static !important;
+    left: auto !important;
+    width: 36px !important;
+    margin: 0 !important;
+  }
+  .kid_name,
+  .kid_name_content {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    font-size: 88% !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content;
+  }
+  nav.QattarHeavy > * {
+    flex: 0 0 auto;
+  }
+  .kid_name .dropdown-toggle,
+  .kid_name_content .dropdown-toggle {
+    width: auto !important;
+  }
+  .kid_name .dropdown-toggle,
+  .kid_name_content .dropdown-toggle {
+    padding: 9px 8px !important;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .logo_avatar {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    height: 44px !important;
+    width: auto !important;
+    flex: 0 0 auto;
+  }
+  .level_selection {
+    position: static !important;
+    left: auto !important;
+    margin: 0 !important;
+    font-size: 88% !important;
+    color: #fff !important;
+  }
+
+  img[src*="progressbar"] { display: none !important; }
+  nav > div[style*="145px"] {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 26% !important;
+    max-width: 140px;
+    height: 14px;
+    margin: 0 !important;
+    border-radius: 7px;
+    overflow: hidden;
+    flex: 0 0 auto;
+  }
+  img[src*="settings_icon"] {
+    position: static !important;
+    left: auto !important;
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 auto;
+  }
+
+  /* 3b. Level picker (home) ---------------------------------------------- */
+  .center-container {
+    min-height: 100vh;
+    display: block !important;
+    overflow: visible !important;
+  }
+  .general_swipe,
+  .general_swipe .swiper-wrapper {
+    height: auto !important;
+  }
+  .general_swipe .swiper-slide {
+    display: flex !important;
+    flex-direction: column;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .sw-img-sections {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+    animation: none !important;
+  }
+  .overlay,
+  .overlay3,
+  .overlay4,
+  .overlay4_container {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 12px 5% 20px !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    direction: rtl;
+  }
+  [class*="seceton"],
+  [class*="section_row"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    gap: 10px 14px !important;
+  }
+  [class*="section_level"][class*="container"] {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 26vw !important;
+    min-width: 76px;
+    max-width: 112px;
+    height: auto !important;
+    margin: 0 !important;
+    flex: 0 0 auto;
+  }
+  [class*="section_level"][class*="image"] {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+  }
+  [class*="section_level"][class*="number"] {
+    font-size: 26px !important;
+    top: 55% !important;
+    left: 52% !important;
+  }
+  [class*="section_level"][class*="lock"] {
+    width: 38% !important;
+    top: 50% !important;
+    left: 55% !important;
+  }
+
+  img[src*="/text_"] { display: none !important; }
+  img[src*="/zain"] {
+    position: fixed !important;
+    top: auto !important;
+    left: auto !important;
+    right: 6px !important;
+    bottom: 4px !important;
+    width: 64px !important;
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  /* 3c. Section list (Soura page) ---------------------------------------- */
+  .souar-container,
+  .levels-container {
+    padding-bottom: 24px;
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+  .souar-inner-container,
+  .levels-inner-container {
+    margin-top: 8px !important;
+  }
+  .soura-box,
+  .level-box {
+    width: 82vw !important;
+    max-width: 340px;
+    height: 104px !important;
+    margin: 0 auto !important;
+  }
+  .soura-box h3,
+  .level-box h3 {
+    font-size: 1.7rem !important;
+  }
+
+  /* 3d. Game sections ---------------------------------------------------- */
+  .content-container img[src*="/zain"] {
+    bottom: 62px !important;
+  }
+  .content-container {
+    overflow: visible !important;
+    min-height: 100vh;
+    padding-bottom: 74px !important;
+  }
+  .content-container .container[style*="90vh"] {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 4px 10px !important;
+    background-color: #8a092f;
+    border-radius: 16px 16px 0 0;
+    z-index: 30;
+    align-items: center;
+  }
+  .content-container .container[style*="90vh"] > div {
+    position: relative !important;
+    width: 46% !important;
+    max-width: 170px;
+    min-height: 48px;
+  }
+  .content-container .container[style*="90vh"] > div img {
+    width: 100% !important;
+    height: 48px !important;
+    margin-top: 0 !important;
+    object-fit: contain;
+  }
+  .content-container .container[style*="90vh"] > div h3 {
+    font-size: 90% !important;
+    top: 50% !important;
+  }
+  .content-container + div {
+    position: fixed !important;
+    inset: 0 !important;
+    height: 100% !important;
+  }
+  .settingsmenu {
+    width: 92% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    max-height: 78vh;
+    left: 50% !important;
+    top: 50% !important;
+  }
+
+  .page1-container {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 10px 0 6px !important;
+  }
+  .centered-content {
+    width: 92% !important;
+    max-width: 430px;
+    height: auto !important;
+    aspect-ratio: 3 / 4;
+    margin: 0 auto;
+  }
+  .centered-image {
+    width: 84% !important;
+    height: 60% !important;
+    top: 6% !important;
+    left: 8% !important;
+    object-fit: contain;
+  }
+  .audio-element {
+    top: 74% !important;
+    left: 6% !important;
+    width: 88% !important;
+    height: 46px !important;
+  }
+
+  .revice-h1 {
+    margin-top: 10px !important;
+    width: 92% !important;
+    font-size: 1.25rem !important;
+    padding: 4px 0 !important;
+  }
+  .game-inner-container {
+    margin-top: 10px !important;
+    min-height: 0 !important;
+    padding: 8px 4px !important;
+    border-radius: 10px;
+  }
+  .row-game-container {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    padding: 4px !important;
+  }
+  .row-game-container > div {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    padding: 3px !important;
+    margin-bottom: 4px !important;
+  }
+  .game-box {
+    width: auto !important;
+    min-width: 62px;
+    height: 50px !important;
+    margin-right: 0 !important;
+    padding: 0 10px;
+    font-size: 130% !important;
+  }
+
+  .page3-container {
+    width: 94% !important;
+    min-height: 0 !important;
+    margin-top: 12px !important;
+    padding: 12px !important;
+    gap: 10px;
+    line-height: 1.8;
+  }
+  .page3-container h3 { font-size: 1.05rem; }
+  .page3-container p { font-size: 0.95rem; }
+
+  .rec-section {
+    height: auto !important;
+    padding-bottom: 8px;
+  }
+  .record-h1 {
+    width: 80% !important;
+    font-size: 1.25rem !important;
+    padding: 4px 0 !important;
+  }
+  .rec-section > div[style*="55vh"] {
+    height: auto !important;
+    width: 92% !important;
+  }
+  .audio-status {
+    width: 86% !important;
+    font-size: 1.2rem !important;
+  }
+  .record-button {
+    width: 150px !important;
+    height: 150px !important;
+    margin-top: 10px !important;
+  }
+  .download-record-button {
+    width: 78% !important;
+    margin: 12px auto !important;
+    height: 50px !important;
+    display: block;
+  }
+
+  /* 3e. Login ------------------------------------------------------------ */
+  .login-body .main {
+    background-size: cover !important;
+    min-height: 100vh;
+    justify-content: flex-start;
+  }
+  .login-body .main > nav {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 6px 10px !important;
+    justify-content: space-between !important;
+    align-items: center;
+    border-radius: 0 0 18px 18px !important;
+  }
+  .login-body .main > nav h2 {
+    font-size: 0.95rem !important;
+    margin: 0 !important;
+  }
+  .login-body .main > nav img {
+    width: 54px !important;
+    height: 54px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+  .login-body .main > div[style*="27%"] {
+    width: 90% !important;
+    max-width: 420px;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 16px auto 24px !important;
+  }
+  .login-body .main > div[style*="27%"] > div:first-child {
+    height: auto !important;
+    min-height: 190px;
+    padding-bottom: 12px;
+  }
+  .login-body .main > div[style*="27%"] > div:first-child h2 {
+    margin-top: 16px !important;
+    font-size: 1.4rem !important;
+  }
+  .login-body .main > div[style*="27%"] > div:first-child img {
+    width: 110px !important;
+    height: 110px !important;
+    margin-top: -8px !important;
+  }
+  .login-body .main > div[style*="27%"] > div:last-child {
+    height: auto !important;
+    padding: 4px 0 16px;
+  }
+  .login-body .main > div[style*="27%"] svg { display: none !important; }
+  .login-body input {
+    width: 84% !important;
+    margin: 12px 8% 0 !important;
+    height: 48px !important;
+    font-size: 16px !important;
+    padding-left: 14px !important;
+  }
+  .login-body .main > div[style*="27%"] a { display: block; }
+  .login-body .main > div[style*="27%"] a .btn {
+    width: 84% !important;
+    margin: 14px 8% 0 !important;
+    height: 48px;
+    font-size: 1.1rem;
+  }
+}
+
+/* 4. Tablets: keep the desktop canvas, stop the tiles shrinking ---------- */
+@media (min-width: 821px) and (max-width: 1100px) {
+  .kid_name { left: -58vw !important; }
+  .level_selection { left: 74vw !important; }
+  [class*="section_level"][class*="container"] { min-width: 64px; }
+}

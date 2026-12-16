@@ -2,6 +2,9 @@
   "name": "responsive_navbar",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "dependencies": {
     "@flowdegree/arabic-strings": "^2.0.0",
     "@ramonak/react-progress-bar": "^5.2.0",

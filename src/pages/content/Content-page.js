@@ -37,7 +37,7 @@ import {
   markSectionDone,
   stageSectionsDone,
   SECTION_COUNT,
-} from '../../data/curriculum';
+} from '../../curriculum';
 import { ListeningSection, ArrangeSection, LessonSection, RecordSection } from '../contentPages/Sections';
 
 const backgrounds = [sec_img1, sec_img2, sec_img3, sec_img4, sec_img5, sec_img6, sec_img7, sec_img8];

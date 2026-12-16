@@ -551,6 +551,17 @@ img[src*="text_sections"] {
     padding: 4px 6px !important;
     min-height: 34px;
   }
+  /* The ayah player must stay reachable on a short landscape screen. */
+  .audio-element {
+    position: fixed !important;
+    left: 50% !important;
+    transform: translateX(-50%);
+    top: auto !important;
+    bottom: 60px !important;
+    width: min(58%, 460px) !important;
+    height: 40px !important;
+    z-index: 30;
+  }
   .general_swipe { height: calc(100dvh - 46px) !important; }
   .overlay,
   .overlay3,

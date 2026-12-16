@@ -17,7 +17,7 @@ import { Link, useParams } from 'react-router-dom';
 import character from '../../assets/zain.png';
 import text from '../../assets/text_souar.png';
 import leef from '../../assets/leef.png';
-import { findLevel, isStageUnlocked, stageDone } from '../../data/curriculum';
+import { findLevel, isStageUnlocked, stageDone } from '../../curriculum';
 
 const backgrounds = [sec_img1, sec_img2, sec_img3, sec_img4, sec_img5, sec_img6, sec_img7, sec_img8];
 

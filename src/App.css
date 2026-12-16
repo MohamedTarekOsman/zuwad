@@ -60,7 +60,7 @@ img[src*="text_sections"] {
 }
 
 /* 3. Phones and small tablets -------------------------------------------- */
-@media (max-width: 820px), (max-height: 520px) and (orientation: landscape) {
+@media (max-width: 820px), (max-width: 1000px) and (max-height: 520px) and (orientation: landscape) {
   /* 3a. Shared top bar ---------------------------------------------------- */
   nav.QattarHeavy {
     position: sticky !important;
@@ -528,7 +528,7 @@ img[src*="text_sections"] {
 
 
 /* 3c. Landscape phones: give the artwork the screen ----------------------- */
-@media (max-height: 520px) and (orientation: landscape) {
+@media (max-width: 1000px) and (max-height: 520px) and (orientation: landscape) {
   nav.QattarHeavy {
     min-height: 46px !important;
     height: 46px !important;
@@ -636,4 +636,11 @@ img[src*="text_sections"] {
   .kid_name { left: -58vw !important; }
   .level_selection { left: 74vw !important; }
   [class*="section_level"][class*="container"] { min-width: 64px; }
+}
+
+/* 4. Desktop: the verse sits straight on the parchment artwork ---------------- */
+@media (min-width: 1001px), (min-width: 821px) and (min-height: 521px) {
+  .ayah-box {
+    background-color: transparent !important;
+  }
 }

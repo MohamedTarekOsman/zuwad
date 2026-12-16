@@ -61,7 +61,7 @@ export const ListeningSection = ({ level, stage }) => (
   <div className="page1-container" style={{ position: 'relative' }}>
     <div className="centered-content">
       <img src={content_bg} alt="frame" className="content_bg" />
-      <div style={ayahBox}>
+      <div className="ayah-box" style={ayahBox}>
         <p style={ayahText}>{stage.text}</p>
       </div>
       <audio

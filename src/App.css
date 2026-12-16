@@ -15,6 +15,9 @@ body{
     background: linear-gradient(#f8c471, #f8c471);
 }
 
+/* The blurred artwork backdrop is a phone-only element. */
+.sw-backdrop { display: none; }
+
 /* ---------------------------------------------------------------------------
    Responsive repairs for zuwad.
 
@@ -157,44 +160,74 @@ img[src*="text_sections"] {
     overflow: visible !important;
   }
   .general_swipe,
-  .general_swipe .swiper-wrapper {
-    height: auto !important;
+  .general_swipe .swiper-wrapper { height: 100% !important; }
+  /* The artwork keeps its own shape and is shown whole, centred, as large as the
+     phone's width allows. The space above and below it is filled with a gradient
+     taken from the artwork's own top and bottom edge colours, so the frame sits
+     in a continuation of the picture instead of a flat band. */
+  .general_swipe {
+    height: calc(100dvh - 80px) !important;
+    min-height: 320px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #f9bb76 0%, #f9bd75 50%, #f8c371 100%) !important;
   }
   .general_swipe .swiper-slide {
     position: relative !important;
-    display: block !important;
-    height: auto !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 100% !important;
   }
   .sw-img-sections {
+    position: relative;
+    z-index: 1;
     width: 100% !important;
     height: auto !important;
+    max-width: 100% !important;
     display: block;
     animation: none !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
   }
-
-  /* The level tiles stay inside the picture: the artwork keeps its own aspect
-     ratio and the tiles sit in the frame's inner area. Rows share the frame
-     height evenly and each tile takes its size from its row, so the tiles
-     scale with the artwork and stay tappable. */
+  /* A blurred copy of the same artwork fills the screen behind the frame, so the
+     picture continues above and below it with its own colours and texture. */
+  .sw-backdrop {
+    display: block;
+    position: absolute;
+    inset: -6%;
+    background-size: cover;
+    background-position: center;
+    filter: blur(26px) saturate(0.8) brightness(1.04);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .sw-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(249, 190, 116, 0.45);
+  }
+  /* The tiles sit in a box that matches the artwork exactly, inside the frame. */
   .overlay,
   .overlay3,
   .overlay4,
   .overlay4_container {
     position: absolute !important;
-    top: 10% !important;
-    bottom: 4% !important;
-    left: 6% !important;
-    right: 6% !important;
-    width: auto !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    width: 100% !important;
     height: auto !important;
+    aspect-ratio: 16 / 9;
     margin: 0 !important;
-    padding: 0 !important;
-    transform: none !important;
+    padding: 11.8% 8% 4.5% 8% !important;
     display: flex !important;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 2px;
     direction: rtl;
   }
   [class*="seceton"],
@@ -209,14 +242,12 @@ img[src*="text_sections"] {
     height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
-    gap: 6px !important;
+    gap: 8px !important;
   }
   [class*="section_row"] > a {
     flex: 0 0 auto !important;
     display: block !important;
     height: 100% !important;
-    max-height: 100% !important;
-    max-width: 84px;
     width: auto !important;
     aspect-ratio: 0.79;
     margin: 0 !important;
@@ -249,7 +280,7 @@ img[src*="text_sections"] {
     height: auto !important;
   }
   [class*="section_level"][class*="number"] {
-    font-size: clamp(13px, 4.2vw, 22px) !important;
+    font-size: clamp(12px, 3.6vw, 20px) !important;
     position: absolute !important;
     top: 52% !important;
     left: 50% !important;

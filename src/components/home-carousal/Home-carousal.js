@@ -228,7 +228,7 @@ const HomeCarousal = ({sound,toggleSound}) => {
       <img className='sw-img-sections' src={sec_img2} alt="Slide 1" style={{width: "100%", height: '100vh' }} />
       <div className="overlay" style={{marginTop:'-7vh',width:'45vw',marginLeft:'-5vw'}}>
         <div className='seceton2_row ' style={{marginTop:'-10px'}}>
-          <Link  to={'/levels/1'} onClick={handleLinkClick}>
+          <Link  to={'/levels/2/1'} onClick={handleLinkClick}>
             <div className='section_level2_container ' >
                 <img src={sec2_levelbox}  className='section_level2_image' alt='l1'/>
                 <h3 className='section_level2_number'>1</h3>
@@ -291,7 +291,7 @@ const HomeCarousal = ({sound,toggleSound}) => {
       <img className='sw-img-sections' src={sec_img3} alt="Slide 1" style={{width: "100%", height: '100vh' }} />
       <div className="overlay3">
       <div className='seceton3_row' >
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/3/1'} onClick={handleLinkClick}>
             <div className='section_level3_container'>
                 <img src={sec3_levelbox} className='section_level3_image' alt='l1'/>
                 <h3 className='section_level3_number'>1</h3>
@@ -371,7 +371,7 @@ const HomeCarousal = ({sound,toggleSound}) => {
       <div className='overlay4_container'>
       <div className="overlay4">
         <div className='seceton4_row'>
-          <Link to={'/levels/1'}>
+          <Link to={'/levels/4/1'}>
             <div className='section_level4_container1'>
                 <img src={sec4_levelbox} style={{width:'100%',height:'100%'}} alt='l1'/>
                 <h3 className='section_level4_number'>1</h3>
@@ -441,31 +441,31 @@ const HomeCarousal = ({sound,toggleSound}) => {
       <img className='sw-img-sections' src={sec_img5} alt="Slide 1" style={{width: "100%", height: '100vh' }} />
       <div className="overlay"style={{top:'35vh',left:'20vw'}}>
       <div className='seceton5_row'>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/5/1'} onClick={handleLinkClick}>
             <div className='section_level5_container'>
                 <img src={sec5_levelbox} className='section_level5_image' alt='l1'/>
                 <h3 className='section_level5_number'>1</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/5/2'} onClick={handleLinkClick}>
             <div className='section_level5_container'>
                 <img src={sec5_levelbox} className='section_level5_image' alt='l1'/>
                 <h3 className='section_level5_number'>2</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/5/3'} onClick={handleLinkClick}>
             <div className='section_level5_container'>
                 <img src={sec5_levelbox} className='section_level5_image' alt='l1'/>
                 <h3 className='section_level5_number'>3</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/5/4'} onClick={handleLinkClick}>
             <div className='section_level5_container'>
                 <img src={sec5_levelbox} className='section_level5_image' alt='l1'/>
                 <h3 className='section_level5_number'>4</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/5/5'} onClick={handleLinkClick}>
             <div className='section_level5_container'>
                 <img src={sec5_levelbox} className='section_level5_image' alt='l1'/>
                 <h3 className='section_level5_number'>5</h3>
@@ -516,25 +516,25 @@ const HomeCarousal = ({sound,toggleSound}) => {
       <img className='sw-img-sections' src={sec_img6} alt="Slide 1" style={{width: "100%", height: '100vh' }} />
       <div className="overlay"style={{top:'35vh',left:'30vw'}}>
         <div className='seceton6_row' style={{display:'flex',justifyContent:'space-between'}}>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/6/1'} onClick={handleLinkClick}>
             <div className='section_level6_container'>
                 <img src={sec6_levelbox} className='section_level6_image' alt='l1'/>
                 <h3 className='section_level6_number'>1</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/6/2'} onClick={handleLinkClick}>
             <div className='section_level6_container'>
                 <img src={sec6_levelbox} className='section_level6_image' alt='l1'/>
                 <h3 className='section_level6_number'>2</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/6/3'} onClick={handleLinkClick}>
             <div className='section_level6_container'>
                 <img src={sec6_levelbox} className='section_level6_image' alt='l1'/>
                 <h3 className='section_level6_number'>3</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/6/4'} onClick={handleLinkClick}>
             <div className='section_level6_container'>
                 <img src={sec6_levelbox} className='section_level6_image' alt='l1'/>
                 <h3 className='section_level6_number'>4</h3>
@@ -601,25 +601,25 @@ const HomeCarousal = ({sound,toggleSound}) => {
       <img className='sw-img-sections' src={sec_img7} alt="Slide 1" style={{width: "100%", height: '100vh' }} />
       <div className="overlay"style={{top:'35vh',left:'40vw',marginTop:'5vh'}}>
         <div className='seceton7_row' style={{display:'flex',justifyContent:'space-between'}}>
-        <Link to={'/levels/1'} onClick={handleLinkClick}>
+        <Link to={'/levels/7/1'} onClick={handleLinkClick}>
             <div className='section_level7_container'>
                 <img src={sec7_levelbox} className='section_level7_image'alt='l1'/>
                 <h3 className='section_level7_number'>1</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/7/2'} onClick={handleLinkClick}>
             <div className='section_level7_container'>
                 <img src={sec7_levelbox} className='section_level7_image'alt='l1'/>
                 <h3 className='section_level7_number'>2</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/7/3'} onClick={handleLinkClick}>
             <div className='section_level7_container'>
                 <img src={sec7_levelbox} className='section_level7_image'alt='l1'/>
                 <h3 className='section_level7_number'>3</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/7/4'} onClick={handleLinkClick}>
             <div className='section_level7_container'>
                 <img src={sec7_levelbox} className='section_level7_image'alt='l1'/>
                 <h3 className='section_level7_number'>4</h3>
@@ -686,37 +686,37 @@ const HomeCarousal = ({sound,toggleSound}) => {
       <img className='sw-img-sections' src={sec_img8} alt="Slide 1" style={{width: "100%", height: '100vh' }} />
       <div className="overlay"style={{top:'45vh',left:'0', width: '80vw'}}>
         <div className='seceton8_row1' style={{display:'flex',justifyContent:'space-between'}}>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/8/1'} onClick={handleLinkClick}>
             <div className='section_level8_container'>
                 <img src={sec8_levelbox} className='section_level8_image' alt='l1'/>
                 <h3 className='section_level8_number'>1</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/8/2'} onClick={handleLinkClick}>
             <div className='section_level8_container'>
                 <img src={sec8_levelbox} className='section_level8_image' alt='l1'/>
                 <h3 className='section_level8_number'>2</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/8/3'} onClick={handleLinkClick}>
             <div className='section_level8_container'>
                 <img src={sec8_levelbox} className='section_level8_image' alt='l1'/>
                 <h3 className='section_level8_number'>3</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/8/4'} onClick={handleLinkClick}>
             <div className='section_level8_container'>
                 <img src={sec8_levelbox} className='section_level8_image' alt='l1'/>
                 <h3 className='section_level8_number'>4</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/8/5'} onClick={handleLinkClick}>
             <div className='section_level8_container'>
                 <img src={sec8_levelbox} className='section_level8_image' alt='l1'/>
                 <h3 className='section_level8_number'>5</h3>
               </div>
           </Link>
-          <Link to={'/levels/1'} onClick={handleLinkClick}>
+          <Link to={'/levels/8/6'} onClick={handleLinkClick}>
             <div className='section_level8_container'>
                 <img src={sec8_levelbox} className='section_level8_image' alt='l1'/>
                 <h3 className='section_level8_number'>6</h3>

@@ -62,7 +62,7 @@ export const ListeningSection = ({ level, stage }) => (
     <div className="centered-content">
       <img src={content_bg} alt="frame" className="content_bg" />
       <div className="ayah-box" style={ayahBox}>
-        <p style={ayahText}>{stage.text}</p>
+        <p className="ayah-text" style={ayahText}>{stage.text}</p>
       </div>
       <audio
         key={`${level.id}-${stage.id}`}

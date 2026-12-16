@@ -161,10 +161,9 @@ img[src*="text_sections"] {
     height: auto !important;
   }
   .general_swipe .swiper-slide {
-    display: flex !important;
-    flex-direction: column;
+    position: relative !important;
+    display: block !important;
     height: auto !important;
-    min-height: 0 !important;
   }
   .sw-img-sections {
     width: 100% !important;
@@ -172,60 +171,90 @@ img[src*="text_sections"] {
     display: block;
     animation: none !important;
   }
+
+  /* The level tiles stay inside the picture: the artwork keeps its own aspect
+     ratio and the tiles sit in the frame's inner area. Rows share the frame
+     height evenly and each tile takes its size from its row, so the tiles
+     scale with the artwork and stay tappable. */
   .overlay,
   .overlay3,
   .overlay4,
   .overlay4_container {
-    position: static !important;
-    top: auto !important;
-    left: auto !important;
-    width: 100% !important;
+    position: absolute !important;
+    top: 10% !important;
+    bottom: 4% !important;
+    left: 6% !important;
+    right: 6% !important;
+    width: auto !important;
     height: auto !important;
     margin: 0 !important;
-    padding: 12px 5% 20px !important;
+    padding: 0 !important;
     transform: none !important;
     display: flex !important;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    justify-content: center;
+    gap: 3px;
     direction: rtl;
   }
   [class*="seceton"],
   [class*="section_row"] {
     display: flex !important;
-    flex-wrap: wrap !important;
+    flex: 1 1 0 !important;
+    flex-wrap: nowrap !important;
     justify-content: center !important;
     align-items: center;
     width: 100% !important;
+    min-height: 0 !important;
     height: auto !important;
     margin: 0 !important;
-    gap: 10px 14px !important;
+    padding: 0 !important;
+    gap: 6px !important;
+  }
+  [class*="section_row"] > a {
+    flex: 0 0 auto !important;
+    display: block !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    max-width: 84px;
+    width: auto !important;
+    aspect-ratio: 0.79;
+    margin: 0 !important;
+    padding: 0 !important;
   }
   [class*="section_level"][class*="container"] {
     position: relative !important;
     top: auto !important;
     left: auto !important;
-    width: 26vw !important;
-    min-width: 76px;
-    max-width: 112px;
-    height: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 100% !important;
     margin: 0 !important;
+    padding: 0 !important;
     flex: 0 0 auto;
   }
   [class*="section_level"][class*="image"] {
     width: 100% !important;
-    height: auto !important;
+    height: 100% !important;
+    object-fit: contain !important;
     display: block;
   }
-  [class*="section_level"][class*="number"] {
-    font-size: 26px !important;
-    top: 55% !important;
-    left: 52% !important;
-  }
-  [class*="section_level"][class*="lock"] {
-    width: 38% !important;
+  [class*="section_level"][class*="container"] > img:not([class*="image"]) {
+    position: absolute !important;
     top: 50% !important;
-    left: 55% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 42% !important;
+    height: auto !important;
+  }
+  [class*="section_level"][class*="number"] {
+    font-size: clamp(13px, 4.2vw, 22px) !important;
+    position: absolute !important;
+    top: 52% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
   }
 
   img[src*="/text_"] { display: none !important; }

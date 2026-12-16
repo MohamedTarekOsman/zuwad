@@ -18,6 +18,7 @@ import character from '../../assets/zain.png';
 import text from '../../assets/text_souar.png';
 import leef from '../../assets/leef.png';
 import { findLevel, isStageUnlocked, stageDone } from '../../curriculum';
+import { levelOneIcons } from '../../leafGroups';
 
 const backgrounds = [sec_img1, sec_img2, sec_img3, sec_img4, sec_img5, sec_img6, sec_img7, sec_img8];
 
@@ -58,6 +59,22 @@ const SouraPage = () => {
         >
           {level.name}
         </h2>
+        {String(level.id) === '1' ? (
+          <Row style={{ display: 'flex', justifyContent: 'center' }}>
+            {levelOneIcons().map((icon) => (
+              <Col key={icon.id} xs={12} md={6} lg={4} className="mb-4">
+                <Link onClick={() => play()} to={`/levels/${level.id}/icon/${icon.id}`} style={{ textDecoration: 'none' }}>
+                  <div className="soura-container">
+                    <div className="soura-box">
+                      <img src={leef} style={{ width: '100%', height: '100%' }} alt="leaf" />
+                      <h3 style={{ fontSize: '300%', position: 'absolute' }}>{icon.id}</h3>
+                    </div>
+                  </div>
+                </Link>
+              </Col>
+            ))}
+          </Row>
+        ) : (
         <Row style={{ display: 'flex', justifyContent: 'center' }}>
           {level.stages.map((stage, index) => {
             const unlocked = isStageUnlocked(level.id, stage.id);
@@ -95,6 +112,7 @@ const SouraPage = () => {
             );
           })}
         </Row>
+        )}
       </Container>
       <img
         style={{ width: '25%', position: 'absolute', top: '45%', left: '75%', zIndex: guide - 1, transition: '1s', opacity: guide }}

@@ -171,6 +171,10 @@ const HomeCarousal = ({sound,toggleSound}) => {
          حدد المستوى
         </h5>
 			</nav>
+    <div className="rotate-hint" aria-hidden="false">
+      <div className="rotate-icon">&#128241;</div>
+      <p>اقلب الشاشة</p>
+    </div>
     <Swiper
     modules={[Navigation]}
     navigation={{

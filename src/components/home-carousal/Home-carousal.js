@@ -183,6 +183,7 @@ const HomeCarousal = ({sound,toggleSound}) => {
     slidesPerView={1}
   >
     <SwiperSlide style={{ position: 'relative'}}>
+      <div className="sw-backdrop" style={{ backgroundImage: `url(${sec_img1})` }} aria-hidden="true" />
       <img className='sw-img-sections' src={sec_img1} alt="Slide 1" />
       <div className="overlay">
         <div className='section_row section_row_1'>
@@ -225,6 +226,7 @@ const HomeCarousal = ({sound,toggleSound}) => {
     </SwiperSlide>
 
     <SwiperSlide style={{ position: 'relative'}}>
+      <div className="sw-backdrop" style={{ backgroundImage: `url(${sec_img2})` }} aria-hidden="true" />
       <img className='sw-img-sections' src={sec_img2} alt="Slide 1" style={{width: "100%", height: '100vh' }} />
       <div className="overlay" style={{marginTop:'-7vh',width:'45vw',marginLeft:'-5vw'}}>
         <div className='seceton2_row ' style={{marginTop:'-10px'}}>
@@ -288,6 +290,7 @@ const HomeCarousal = ({sound,toggleSound}) => {
     </SwiperSlide>
     
     <SwiperSlide style={{ position: 'relative'}}>
+      <div className="sw-backdrop" style={{ backgroundImage: `url(${sec_img3})` }} aria-hidden="true" />
       <img className='sw-img-sections' src={sec_img3} alt="Slide 1" style={{width: "100%", height: '100vh' }} />
       <div className="overlay3">
       <div className='seceton3_row' >
@@ -367,6 +370,7 @@ const HomeCarousal = ({sound,toggleSound}) => {
     </SwiperSlide>
 
     <SwiperSlide style={{ position: 'relative'}}>
+      <div className="sw-backdrop" style={{ backgroundImage: `url(${sec_img4})` }} aria-hidden="true" />
       <img className='sw-img-sections' src={sec_img4} alt="Slide 1" style={{width: "100%", height: '100vh' }} />
       <div className='overlay4_container'>
       <div className="overlay4">
@@ -438,6 +442,7 @@ const HomeCarousal = ({sound,toggleSound}) => {
     </SwiperSlide>
 
     <SwiperSlide style={{ position: 'relative'}}>
+      <div className="sw-backdrop" style={{ backgroundImage: `url(${sec_img5})` }} aria-hidden="true" />
       <img className='sw-img-sections' src={sec_img5} alt="Slide 1" style={{width: "100%", height: '100vh' }} />
       <div className="overlay"style={{top:'35vh',left:'20vw'}}>
       <div className='seceton5_row'>
@@ -513,6 +518,7 @@ const HomeCarousal = ({sound,toggleSound}) => {
     </SwiperSlide>
 
     <SwiperSlide style={{ position: 'relative'}}>
+      <div className="sw-backdrop" style={{ backgroundImage: `url(${sec_img6})` }} aria-hidden="true" />
       <img className='sw-img-sections' src={sec_img6} alt="Slide 1" style={{width: "100%", height: '100vh' }} />
       <div className="overlay"style={{top:'35vh',left:'30vw'}}>
         <div className='seceton6_row' style={{display:'flex',justifyContent:'space-between'}}>
@@ -598,6 +604,7 @@ const HomeCarousal = ({sound,toggleSound}) => {
     </SwiperSlide>
 
     <SwiperSlide style={{ position: 'relative'}}>
+      <div className="sw-backdrop" style={{ backgroundImage: `url(${sec_img7})` }} aria-hidden="true" />
       <img className='sw-img-sections' src={sec_img7} alt="Slide 1" style={{width: "100%", height: '100vh' }} />
       <div className="overlay"style={{top:'35vh',left:'40vw',marginTop:'5vh'}}>
         <div className='seceton7_row' style={{display:'flex',justifyContent:'space-between'}}>
@@ -683,6 +690,7 @@ const HomeCarousal = ({sound,toggleSound}) => {
     </SwiperSlide>
 
     <SwiperSlide style={{ position: 'relative'}}>
+      <div className="sw-backdrop" style={{ backgroundImage: `url(${sec_img8})` }} aria-hidden="true" />
       <img className='sw-img-sections' src={sec_img8} alt="Slide 1" style={{width: "100%", height: '100vh' }} />
       <div className="overlay"style={{top:'45vh',left:'0', width: '80vw'}}>
         <div className='seceton8_row1' style={{display:'flex',justifyContent:'space-between'}}>

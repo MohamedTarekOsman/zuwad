@@ -643,4 +643,8 @@ img[src*="text_sections"] {
   .ayah-box {
     background-color: transparent !important;
   }
+  .ayah-text {
+    color: #fdf3d8 !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7), 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+  }
 }

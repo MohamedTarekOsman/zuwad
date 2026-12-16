@@ -197,8 +197,16 @@ export const LessonSection = ({ level, stage }) => (
 
 /* Section 4: record the ayah */
 export const RecordSection = ({ level, stage, onComplete }) => {
-  const { status, startRecording, stopRecording, mediaBlobUrl } = useReactMediaRecorder({ audio: true });
+  const { status, startRecording, stopRecording, mediaBlobUrl, error } = useReactMediaRecorder({ audio: true });
   const [isRecording, setIsRecording] = useState(false);
+  const micBlocked = !isRecording && !mediaBlobUrl && (status === 'denied' || status === 'failed' || Boolean(error));
+  const statusText = isRecording
+    ? 'جاري التسجيل....'
+    : mediaBlobUrl
+      ? 'تم التسجيل، يمكنك سماعه أو تحميله'
+      : micBlocked
+        ? 'تعذر الوصول إلى الميكروفون، تأكد من السماح به في المتصفح'
+        : 'اضغط الميكروفون لتسجيل الآية';
 
   const toggle = () => {
     if (isRecording) stopRecording();
@@ -224,7 +232,7 @@ export const RecordSection = ({ level, stage, onComplete }) => {
             width: '90%',
           }}
         >
-          <p>{isRecording ? 'جاري التسجيل....' : status === 'stopped' ? 'تم التسجيل' : 'متوقف'}</p>
+          <p>{statusText}</p>
         </div>
         <Button
           className="record-button"

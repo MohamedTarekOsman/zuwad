@@ -39,7 +39,7 @@ import closeicon from '../../assets/photoshop/content_page/close.png'
 const ContentPage = ({sound,toggleSound}) => {
     const [currentPage, setCurrentPage] = useState(1);
     const [settings_appear, setSettings_appear] = useState('none')
-    const [content_appear, setContent_appear] = useState('block')
+    const [, setContent_appear] = useState('block')
     const navigate=useNavigate();
 
     const handleNextPage = () => {
